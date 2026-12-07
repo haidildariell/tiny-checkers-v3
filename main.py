@@ -63,17 +63,13 @@ def E(B,W,K,y):
  s+=int(q*(24-(B|W).bit_count())/96)
  return s if y==0 else-s
 TT={};ND=[0,0,0];KL=[0]*512;BG=20000
+def OK(v,c,K,pl,tm):
+ if(v,c)==tm:return 4000000
+ if c:return 3000000+c.bit_count()*16+(c&K).bit_count()*8+((v>>10)&1)
+ if(v>>10)&1:return 2000000
+ return 1000000 if v==KL[pl]else 0
 def O(R,K,pl,tm):
- kd=[]
- for v,c in R:
-  if(v,c)==tm:k=4000000
-  elif c:k=3000000+c.bit_count()*16+(c&K).bit_count()*8+((v>>10)&1)
-  elif(v>>10)&1:k=2000000
-  elif v==KL[pl]:k=1000000
-  else:k=0
-  kd.append((k,v,c))
- kd.sort(reverse=True)
- return[(v,c)for k,v,c in kd]
+ return sorted(R,key=lambda z:(-OK(z[0],z[1],K,pl,tm),-z[0],-z[1]))
 def S(B,W,K,y,q,d,a,b,pl,gp):
  ND[0]+=1
  if ND[1]and ND[0]>=ND[1]:ND[2]=1;return 0
