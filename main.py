@@ -4,8 +4,11 @@ for s in range(32):
  r,f=s>>2,((s&3)<<1)|((s>>2)&1);v=100+(0,0,2,4,7,11,16,0)[r]
  for a in(1,-1):
   for b in(1,-1):
-   x,y=r+a,f+b;ST.append(-1 if x>>3|y>>3 else x*4+(y>>1))
-   x,y=x+a,y+b;JP.append(-1 if x>>3|y>>3 else x*4+(y>>1))
+   for T in(ST,JP):
+    x,y=r+a,f+b
+    if T is JP:x,y=x+a,y+b
+    z=-1 if x>>3|y>>3 else x*4+(y>>1)
+    T.append(z)
  if 1<r<6 and 1<f<6:v+=3
  if not f%7:v-=1
  if r==0:v+=(0,8,4,8)[s]
